@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabinet Dr Vadot-Veit</title>
+<script>try{const t=localStorage.getItem('vadot-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE clinique, précis, très élégant : beaucoup d'air, filets fins, aucune décoration gratuite
+   IDEA la fiche technique d'un cabinet haut de gamme : blanc porcelaine, données alignées sur filets
+   PICTURE la photo de la Dr Vadot-Veit à son bureau, grande, à gauche du premier écran
+   COLOUR blanc pur, encre presque noire #0e1b1e, un seul bleu acier #2a5b66 ; nuit #0b1113
+   TYPE Instrument Serif pour le nom et les titres, Manrope pour le texte et les données
+   LAYOUT laptop : photo 45 % à gauche, nom et fiche à droite ; grilles pleines 7/4/3 ; mobile : nom, photo, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1113);--surf:light-dark(#f4f7f7,#111a1d);--card:light-dark(#ffffff,#0e1619);--ink:light-dark(#0e1b1e,#e9eef0);--soft:light-dark(#56656a,#9aabb0);--line:light-dark(#e1e7e8,#223135);--steel:light-dark(#2a5b66,#8cc3cc);--steel-bg:light-dark(#e8f0f1,#16272b);--solid:light-dark(#0e1b1e,#1b3237);--solid-ink:light-dark(#ffffff,#eef4f5);--r-xs:6px;--r-sm:10px;--r:14px;--ease:cubic-bezier(.2,.7,.2,1);--shadow:0 14px 30px -20px light-dark(rgba(14,27,30,.35),rgba(0,0,0,.8))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background-color .3s,color .3s}
+img,svg{max-width:100%}
+a{color:inherit}
+strong{font-weight:700}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;letter-spacing:-.01em;line-height:1.04}
+h1{font-size:clamp(46px,6vw,80px)}
+h2{font-size:clamp(34px,3.8vw,48px);margin-bottom:18px}
+h3{font-size:17px;font-weight:700;line-height:1.3}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(56px,6.5vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin-inline:auto}
+.surf{background:var(--surf)}
+.lead{font-size:18px;color:var(--soft)}
+.lead strong{color:var(--ink)}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--steel);z-index:20}
+.mock{font-size:13px;color:var(--soft);text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.mono{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-family:"Instrument Serif",serif;font-size:18px;letter-spacing:.02em}
+.brand b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.brand small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:9px 11px;border-radius:var(--r-sm);font-weight:500;font-size:14.5px;color:var(--soft);transition:background-color .2s,color .2s}
+.links a svg{width:17px;height:17px;flex:none;color:var(--steel);transition:transform .3s var(--ease)}
+.links a:hover{background:var(--surf);color:var(--ink)}
+.links a:hover svg{transform:translateY(-1px) scale(1.12)}
+.icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .3s var(--ease),border-color .2s}
+.icon-btn:hover{border-color:var(--steel);transform:rotate(-10deg)}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn .moon{display:none}
+:root[data-mode=dark] .icon-btn .sun{display:none}
+:root[data-mode=dark] .icon-btn .moon{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:var(--r-sm);font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s,background-color .2s,color .2s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.main{background:var(--solid);color:var(--solid-ink);border-color:var(--solid)}
+.btn:not(.main):hover{background:var(--surf)}
+:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.portrait{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--surf)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform 1.2s var(--ease)}
+.portrait:hover img{transform:scale(1.025)}
+.portrait figcaption{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(8px);border-radius:var(--r-sm);padding:8px 12px;font-size:13.5px;color:var(--ink)}
+.role{font-size:15px;color:var(--steel);font-weight:600;margin:0 0 14px}
+.sub{font-family:"Instrument Serif",serif;font-size:clamp(22px,2.2vw,28px);line-height:1.25;margin:14px 0 18px;color:var(--soft)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
+.spec{margin:0;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--soft)}
+.spec dd{margin:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9aa7aa;margin-right:8px;vertical-align:1px}
+.dot.open{background:#2f9a6a;box-shadow:0 0 0 0 rgba(47,154,106,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,154,106,.45)}80%,100%{box-shadow:0 0 0 9px rgba(47,154,106,0)}}
+.hours-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:30px}
+.hours-head p{margin:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.day{padding:20px 14px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:background-color .25s}
+.day:first-child{border-left:0}
+.day:hover{background:var(--surf)}
+.day h3{font-size:14.5px}
+.day h3 em{display:block;font-style:normal;font-weight:500;font-size:13px;color:var(--steel)}
+.day .sl{display:flex;flex-direction:column;gap:4px}
+.day span{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.day.off span{color:var(--soft)}
+.day.now{background:var(--steel-bg)}
+.day.now h3{color:var(--steel)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .35s var(--ease),box-shadow .35s,border-color .25s}
+.box:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--steel) 45%,var(--line))}
+.box p{margin:0;color:var(--soft);font-size:15px}
+.ico{width:42px;height:42px;border-radius:var(--r-sm);background:var(--steel-bg);color:var(--steel);display:grid;place-items:center;flex:none}
+.ico svg{width:20px;height:20px}
+.box .who{font-family:"Instrument Serif",serif;font-size:26px;font-weight:400;line-height:1.1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.addr{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-height:1.2;margin:0}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.ways .box h3{display:flex;align-items:center;gap:12px}
+.tag{display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 8px;border-radius:var(--r-xs);border:1px solid var(--steel);color:var(--steel);font-weight:700;font-size:13.5px;margin:0 4px 4px 0}
+.steps{display:grid;gap:14px;align-content:start}
+.step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:16px;align-items:start;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:transform .35s var(--ease),border-color .25s,box-shadow .35s}
+.step:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--steel) 45%,var(--line));box-shadow:var(--shadow)}
+.step h3{margin-bottom:4px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.call{background:var(--solid);color:var(--solid-ink);border-radius:var(--r);padding:24px 26px;margin:22px 0}
+.call h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;margin-bottom:8px}
+.call p{margin:0;opacity:.88}
+.garde{font-size:15px;color:var(--soft);margin:0}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{text-decoration:none;min-height:190px}
+.card small{display:flex;align-items:center;gap:10px;color:var(--steel);font-weight:600;font-size:13.5px}
+.card b{font-family:"Instrument Serif",serif;font-weight:400;font-size:25px;line-height:1.15}
+.card .go{margin-top:auto;color:var(--soft);font-size:14.5px;display:inline-flex;gap:8px;align-items:center}
+.card .go::after{content:"→";transition:transform .3s var(--ease)}
+.card:hover .go{color:var(--ink)}
+.card:hover .go::after{transform:translateX(5px)}
+.cta{background:var(--solid);color:var(--solid-ink)}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.cta h2{margin:0}
+.cta p{margin:8px 0 0;opacity:.8}
+.cta .btn{border-color:var(--solid-ink);color:var(--solid-ink)}
+.cta .btn.main{background:var(--solid-ink);color:var(--solid)}
+.cta .btn:not(.main):hover{background:color-mix(in srgb,var(--solid-ink) 12%,transparent)}
+.cta .actions{margin:0}
+.ulink{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.ulink:hover{background-size:100% 1px}
+.inline{color:var(--steel);font-weight:600}
+footer{padding:30px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+#top-btn{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:15;width:48px;height:48px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .35s var(--ease),border-color .2s}
+#top-btn.on{opacity:1;transform:none;pointer-events:auto}
+#top-btn:hover{border-color:var(--steel);transform:translateY(-3px)}
+#top-btn svg{width:20px;height:20px}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:1080px){.links a{padding:9px 8px;font-size:14px}}
+@media(max-width:980px){.week{grid-template-columns:minmax(0,1fr)}.day{border-left:0;border-top:1px solid var(--line);flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:0;padding:14px 18px}.day:first-child{border-top:0}.day h3 em{display:inline;margin-left:8px}.day .sl{flex-direction:row;gap:16px;flex-wrap:wrap}.ways{grid-template-columns:repeat(2,minmax(0,1fr))}.res{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio .box:first-child{grid-column:1/-1}.links{order:3;width:100%;justify-content:space-between}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .portrait{order:1;aspect-ratio:4/4.4}.hero-text{order:0}.hero-more{order:2}.two,.hours-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.links{display:none}.brand small{display:none}}
+@media(max-width:600px){.trio,.ways,.res{grid-template-columns:minmax(0,1fr)}.spec div{grid-template-columns:minmax(0,1fr);gap:2px}.nav .btn.main{display:none}.actions .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-tram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="14" height="12" rx="3"/><path d="M5 12h14M9 18l-2 3M15 18l2 3M9 3h6M12 3v3"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l3-4 3 1 2 3M12 9l-1 6"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h9"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4c2-1.5 4-.8 6 0 2-.8 4-1.5 6 0 2 1.6 1.4 5.4 0 8-.8 1.4-1 4.4-1.6 6.6-.5 1.8-2 1.8-2.4 0l-1-4c-.3-1.2-1.7-1.2-2 0l-1 4c-.4 1.8-1.9 1.8-2.4 0C7 16.4 6.8 13.4 6 12c-1.4-2.6-2-6.4 0-8z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6 7-2.6 0-4-1.4-5.4-3.4L3.8 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></symbol>
+</svg>
+
+<div class="mock">Proposition de refonte, maquette de travail. Les liens renvoient aux pages du site actuel.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono" aria-hidden="true">FV</span><span><b>Dr Florence Vadot-Veit</b><small>Chirurgien-dentiste, Nancy</small></span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#cabinet"><svg><use href="#i-house"/></svg>Le cabinet</a>
+      <a href="#horaires"><svg><use href="#i-clock"/></svg>Horaires</a>
+      <a href="#acces"><svg><use href="#i-pin"/></svg>Accès</a>
+      <a href="#urgences"><svg><use href="#i-cross"/></svg>Urgences</a>
+      <a href="#conseils"><svg><use href="#i-book"/></svg>Conseils</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Basculer entre mode clair et mode sombre">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+    </button>
+    <a class="btn main" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/demande-de-rdv"><svg><use href="#i-cal"/></svg>Rendez-vous</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="band">
+  <div class="wrap hero">
+    <figure class="portrait rv">
+      <img src="dr-vadot-veit.jpg" alt="La Dr Florence Vadot-Veit, souriante, à son bureau du cabinet" width="600" height="800">
+      <figcaption><strong>Dr Vadot-Veit</strong>, dans son bureau rue Saint-Thiébaut</figcaption>
+    </figure>
+    <div class="hero-text rv">
+      <p class="role">Chirurgien-dentiste à Nancy</p>
+      <h1>Dr Florence Vadot&#8209;Veit</h1>
+      <p class="sub">Cabinet dentaire au cœur du vieux Nancy</p>
+      <p class="lead">Des <strong>soins adaptés aux adultes et aux enfants</strong>, dans un cadre <strong>moderne et sécurisé</strong>, avec un souci constant de l'<strong>esthétique dentaire</strong>.</p>
+      <div class="actions">
+        <a class="btn main" href="tel:+33383352374"><svg><use href="#i-phone"/></svg>03 83 35 23 74</a>
+        <a class="btn" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/demande-de-rdv"><svg><use href="#i-cal"/></svg>Demande de rendez-vous</a>
+      </div>
+      <dl class="spec">
+        <div><dt>Adresse</dt><dd><strong>10 rue Saint-Thiébaut</strong>, 54000 Nancy</dd></div>
+        <div><dt>Accès</dt><dd><strong>3<sup>e</sup> étage avec ascenseur</strong>, accessible PMR</dd></div>
+        <div><dt>Aujourd'hui</dt><dd><span class="dot" id="dot"></span><strong id="todayState">Voir les horaires</strong> <span id="todayLine" style="color:var(--soft)"></span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band surf" id="horaires">
+  <div class="wrap">
+    <div class="hours-head rv">
+      <h2 style="margin:0">Horaires d'ouverture</h2>
+      <p class="lead">Consultations <strong>uniquement sur rendez-vous</strong>, par téléphone au <a class="ulink" href="tel:+33383352374" style="white-space:nowrap"><strong>03 83 35 23 74</strong></a> ou par la <strong>demande en ligne</strong>.</p>
+    </div>
+    <div class="week rv" id="week"></div>
+  </div>
+</section>
+
+<section class="band" id="cabinet">
+  <div class="wrap">
+    <h2 class="rv">Le cabinet</h2>
+    <div class="trio">
+      <div class="box rv">
+        <span class="ico"><svg><use href="#i-tooth"/></svg></span>
+        <h3>Des soins pensés pour chacun</h3>
+        <p>Situé dans une <strong>rue piétonne</strong> près de l'<strong>église Saint-Sébastien</strong>, le cabinet est équipé des <strong>dernières technologies</strong> pour des soins parfaitement adaptés à votre santé bucco-dentaire. Nous vous accompagnons au quotidien pour une <strong>bonne hygiène dentaire</strong>, avec une attention particulière à l'<strong>esthétique</strong>.</p>
+      </div>
+      <div class="box rv">
+        <span class="ico"><svg><use href="#i-user"/></svg></span>
+        <span class="who">Dr Florence Vadot-Veit</span>
+        <p><strong>Docteur en chirurgie dentaire</strong>. Elle reçoit les <strong>adultes et les enfants</strong>.</p>
+        <p style="margin-top:auto;font-size:13.5px">N° d'inscription à l'Ordre : 54 4 01362 6</p>
+      </div>
+      <div class="box rv">
+        <span class="ico"><svg><use href="#i-hand"/></svg></span>
+        <span class="who">Muriel</span>
+        <p><strong>Assistante dentaire qualifiée</strong>, elle accompagne la docteure au fauteuil et vous accueille au cabinet.</p>
+        <p style="margin-top:auto;font-size:13.5px"><a class="inline ulink" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/blog/articles/hygiene-et-asepsie-au-cabinet">Hygiène et asepsie au cabinet</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band surf" id="acces">
+  <div class="wrap">
+    <div class="two rv" style="align-items:end">
+      <div>
+        <h2>Venir au cabinet</h2>
+        <p class="addr">10 rue Saint-Thiébaut<br>54000 Nancy</p>
+      </div>
+      <div>
+        <p class="lead"><strong>3<sup>e</sup> étage avec ascenseur</strong>. Le cabinet est <strong>accessible aux personnes à mobilité réduite</strong>.</p>
+        <a class="btn" href="https://maps.google.com/maps?q=10%20RUE%20SAINT%20THIEBAUT,%20NANCY,%2054000"><svg><use href="#i-pin"/></svg>Ouvrir l'itinéraire</a>
+      </div>
+    </div>
+    <div class="ways">
+      <div class="box rv"><h3><span class="ico"><svg><use href="#i-tram"/></svg></span>Tram</h3><p><span class="tag">T1</span><span class="tag">T2</span><br>Arrêt <strong>Place du Marché</strong></p></div>
+      <div class="box rv"><h3><span class="ico"><svg><use href="#i-bus"/></svg></span>Bus</h3><p><span class="tag">3</span><span class="tag">4</span><br>Lignes <strong>3 et 4</strong></p></div>
+      <div class="box rv"><h3><span class="ico"><svg><use href="#i-car"/></svg></span>Parkings</h3><p><strong>Saint-Sébastien</strong>, Charles III, Dom Calmet et République</p></div>
+      <div class="box rv"><h3><span class="ico"><svg><use href="#i-walk"/></svg></span>À pied</h3><p>Rue piétonne, à deux pas de l'<strong>église Saint-Sébastien</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="urgences">
+  <div class="wrap two">
+    <div class="rv">
+      <h2>Urgences dentaires</h2>
+      <p class="lead">En cas de <strong>traumatisme dentaire</strong>, contactez le cabinet <strong>immédiatement</strong>.</p>
+      <div class="call">
+        <h3>Appelez sans attendre</h3>
+        <p><a class="ulink" href="tel:+33383352374" style="white-space:nowrap"><strong>03 83 35 23 74</strong></a>. Si le cabinet est fermé, contactez rapidement le <strong>service d'odontologie, de stomatologie ou d'ORL</strong> de l'hôpital le plus proche.</p>
+      </div>
+      <p class="garde"><strong>Dimanches et jours fériés</strong> : un service de garde est organisé par l'Ordre départemental. Les coordonnées du dentiste de garde figurent dans la <strong>presse régionale</strong>, ou s'obtiennent auprès du <strong>commissariat</strong> ou de la <strong>gendarmerie</strong>.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="ico"><svg><use href="#i-tooth"/></svg></span><div><h3>Dent définitive expulsée</h3><p>Récupérez-la <strong>sans la nettoyer</strong>. Conservez-la dans du <strong>sérum physiologique ou du lait</strong>, à défaut dans la salive, et faites-la <strong>réimplanter au plus vite</strong>.</p></div></div>
+      <div class="step rv"><span class="ico"><svg><use href="#i-hand"/></svg></span><div><h3>Dent définitive déplacée</h3><p>Replacez-la <strong>doucement à la main</strong> dans sa position, puis <strong>appelez le cabinet</strong>.</p></div></div>
+      <div class="step rv"><span class="ico"><svg><use href="#i-clip"/></svg></span><div><h3>Avant votre premier rendez-vous</h3><p>Gagnez du temps en remplissant le <a class="inline ulink" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/questionnaire-pre-rdv">questionnaire pré-rendez-vous</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band surf" id="conseils">
+  <div class="wrap">
+    <h2 class="rv">Comprendre et prendre soin de ses dents</h2>
+    <div class="res">
+      <a class="box card rv" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/blog/articles/la-salive-un-protecteur-naturel-de-notre-bouche"><small><span class="ico"><svg><use href="#i-book"/></svg></span>Fiche conseil</small><b>La salive, un protecteur naturel de notre bouche</b><span class="go">Lire la fiche</span></a>
+      <a class="box card rv" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/blog/articles/la-dent-composition-forme-et-fonction"><small><span class="ico"><svg><use href="#i-tooth"/></svg></span>Fiche conseil</small><b>La dent : composition, forme et fonction</b><span class="go">Lire la fiche</span></a>
+      <a class="box card rv" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/blog/articles/la-technique-invisalign-align-technology"><small><span class="ico"><svg><use href="#i-book"/></svg></span>Fiche conseil</small><b>La technique Invisalign®</b><span class="go">Lire la fiche</span></a>
+      <a class="box card rv" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/blog/categories/videos-3d"><small><span class="ico"><svg><use href="#i-video"/></svg></span>Vidéos</small><b>Vidéos pédagogiques en 3D</b><span class="go">Voir les vidéos</span></a>
+      <a class="box card rv" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/blog/articles/hygiene-et-asepsie-au-cabinet"><small><span class="ico"><svg><use href="#i-shield"/></svg></span>Le cabinet</small><b>Hygiène et asepsie au cabinet</b><span class="go">En savoir plus</span></a>
+      <a class="box card rv" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/blog/articles/honoraires-et-remboursements"><small><span class="ico"><svg><use href="#i-euro"/></svg></span>Pratique</small><b>Honoraires et remboursements</b><span class="go">En savoir plus</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap rv">
+    <div>
+      <h2>Prendre rendez-vous</h2>
+      <p><strong>Adultes et enfants</strong>, les lundi, mardi, jeudi et vendredi matin.</p>
+    </div>
+    <div class="actions">
+      <a class="btn main" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/demande-de-rdv"><svg><use href="#i-cal"/></svg>Demande en ligne</a>
+      <a class="btn" href="tel:+33383352374"><svg><use href="#i-phone"/></svg>03 83 35 23 74</a>
+      <a class="btn" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/contactez-nous"><svg><use href="#i-mail"/></svg>Nous écrire</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Cabinet dentaire Dr Florence Vadot-Veit</strong>, 10 rue Saint-Thiébaut, 54000 Nancy. Tél. <span style="white-space:nowrap">03 83 35 23 74</span></span>
+    <nav aria-label="Informations légales">
+      <a class="ulink" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/mentions-legales">Mentions légales</a>
+      <a class="ulink" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/politique-de-confidentialite">Confidentialité</a>
+      <a class="ulink" href="https://dr-florence-vadot.chirurgiens-dentistes.fr/cgu">CGU</a>
+      <a class="ulink" href="https://www.ordre-chirurgiens-dentistes.fr/annuaire">Annuaire de l'Ordre</a>
+    </nav>
+  </div>
+</footer>
+
+<button id="top-btn" type="button" aria-label="Retour en haut de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+{
+  const root=document.documentElement;
+  const mq=matchMedia('(prefers-color-scheme: dark)');
+  const syncMode=()=>{root.dataset.mode=root.dataset.theme||(mq.matches?'dark':'light')};
+  syncMode();
+  mq.addEventListener('change',syncMode);
+  const themeObs=new MutationObserver(syncMode);
+  themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+  document.getElementById('theme').addEventListener('click',()=>{
+    const next=root.dataset.mode==='dark'?'light':'dark';
+    root.dataset.theme=next;
+    try{localStorage.setItem('vadot-theme',next)}catch(e){}
+  });
+
+  const days=[
+    {n:'Lundi',s:[['8h30','12h30'],['13h30','19h']],r:[[510,750],[810,1140]]},
+    {n:'Mardi',s:[['8h30','12h30'],['13h30','19h']],r:[[510,750],[810,1140]]},
+    {n:'Mercredi',s:[],r:[]},
+    {n:'Jeudi',s:[['8h30','12h30'],['13h30','19h']],r:[[510,750],[810,1140]]},
+    {n:'Vendredi',s:[['8h30','13h30']],r:[[510,810]]},
+    {n:'Samedi',s:[],r:[]},
+    {n:'Dimanche',s:[],r:[]}
+  ];
+  const now=new Date();
+  const idx=(now.getDay()+6)%7;
+  const mins=now.getHours()*60+now.getMinutes();
+  document.getElementById('week').innerHTML=days.map((d,i)=>{
+    const cls='day'+(d.s.length?'':' off')+(i===idx?' now':'');
+    const body=d.s.length?d.s.map(x=>'<span>'+x[0]+' – '+x[1]+'</span>').join(''):'<span>Fermé</span>';
+    return '<div class="'+cls+'"><h3>'+d.n+(i===idx?'<em>aujourd’hui</em>':'')+'</h3><div class="sl">'+body+'</div></div>';
+  }).join('');
+  const t=days[idx];
+  const cur=t.r.findIndex(r=>mins>=r[0]&&mins<r[1]);
+  let next='';
+  if(cur<0){
+    const later=t.r.findIndex(r=>mins<r[0]);
+    if(later>=0)next='réouverture à '+t.s[later][0];
+    else for(let j=1;j<=7;j++){const d=days[(idx+j)%7];if(d.s.length){next='réouverture '+(j===1?'demain':d.n.toLowerCase())+' à '+d.s[0][0];break;}}
+  }
+  document.getElementById('todayState').textContent=cur>=0?'Ouvert':'Fermé';
+  document.getElementById('todayLine').textContent=cur>=0?'jusqu’à '+t.s[cur][1]:next;
+  if(cur>=0)document.getElementById('dot').classList.add('open');
+
+  const bar=document.getElementById('progress');
+  const topBtn=document.getElementById('top-btn');
+  const onScroll=()=>{
+    const max=root.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    topBtn.classList.toggle('on',scrollY>600);
+  };
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+  topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+
+  const items=document.querySelectorAll('.rv');
+  const show=el=>el.classList.add('in');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.05});
+    items.forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+  }else items.forEach(show);
+  requestAnimationFrame(()=>items.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)show(el)}));
+}
+</script>
+</body>
+</html>
